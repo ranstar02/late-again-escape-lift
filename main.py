@@ -34,6 +34,9 @@ def main() -> int:
     if not text.strip():
         print("entry is only white space", file=sys.stderr)
         return 1
+    if "\n" in text or "\r" in text:
+        print("entry must be a single line", file=sys.stderr)
+        return 1
     encoded = text.encode("utf-8")
     if len(encoded) > MAX_CHARS:
         print(f"entry is {len(encoded)} UTF-8 bytes, over {MAX_CHARS}", file=sys.stderr)
